@@ -34,6 +34,7 @@ User Prompt → AWS Lambda → Amazon Bedrock (Nova Micro) → Generated Summary
 - Generates AI-powered summaries and explanations.
 - Returns the generated response in JSON format.
 - Handles errors and returns an appropriate status code.
+- Exposes the summarization service through an Amazon API Gateway HTTP endpoint (POST /summarize).
 
 ## Implementation Steps
 
@@ -44,6 +45,8 @@ User Prompt → AWS Lambda → Amazon Bedrock (Nova Micro) → Generated Summary
 5. Integrated Amazon Bedrock with Lambda using Python and Boto3.
 6. Configured the Lambda timeout.
 7. Executed multiple test events to verify the application.
+8. Created an Amazon API Gateway HTTP API and configured the POST /summarize route.
+9. Deployed the API and tested the endpoint successfully using Windows PowerShell.
 
 ## Testing
 
@@ -55,6 +58,7 @@ The Lambda function was tested with different prompts:
 | Test 2 | AWS services technical summarization | Passed |
 | Test 3 | One-sentence AI summarization | Passed |
 | Initial test | Amazon Bedrock explanation | Passed |
+| API Test | End-to-end API Gateway testing using PowerShell | Passed |
 
 All four tests returned HTTP status code 200.
 
@@ -103,7 +107,6 @@ bedrock-nova-lambda/
 
 ## Future Enhancements
 
-- Integrate Amazon API Gateway to expose an HTTP endpoint.
 - Develop a simple web interface for text summarization.
 - Add support for longer text inputs.
 - Improve input validation and error handling.
@@ -111,3 +114,27 @@ bedrock-nova-lambda/
 ## Author
 
 Developed as a hands-on Generative AI and AWS serverless project.
+
+## API Gateway Integration
+
+Amazon API Gateway is configured to expose the Lambda function through an HTTP endpoint.
+
+- API Name: summarizer-api
+- HTTP Method: POST
+- Route: /summarize
+- Integration: bedrock-nova-lambda
+- Payload Format: 2.0
+- Authorization: None
+
+### API Workflow
+
+1. User sends text to the API Gateway endpoint.
+2. API Gateway forwards the request to AWS Lambda.
+3. Lambda processes the input text.
+4. Amazon Bedrock invokes the Nova Micro foundation model.
+5. Nova Micro generates a concise summary.
+6. Lambda returns the summary in JSON format.
+
+### API Testing
+
+The API Gateway route and Lambda integration have been configured. End-to-end API testing is the next step.
